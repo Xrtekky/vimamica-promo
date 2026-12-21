@@ -1,139 +1,34 @@
-// Date interactive pentru cele 7 sate ale Comunei Vima Mică
-const VILLAGES_DATA = {
-  'vima-mica': {
-    name: 'Vima Mică',
-    role: 'Sat de reședință',
-    summary:
-      'Centrul administrativ al comunei, situat la poalele Dealului Vimii, cu acces direct spre spectaculosul sector de canion al Cheilor Lăpușului.',
-    highlights:
-      'Biserica de lemn „Sfinții Arhangheli Mihail și Gavriil” (sec. XVII, Monument Istoric LMI: MM-II-m-A-04795), cu portal decorat cu torsade și pictură interioară rară („Visul și Scara lui Iacov”). Aici se află și sediul Primăriei Comunei Vima Mică.',
-    nature:
-      'Poartă de acces către formațiunile stâncoase Custura Vimei, Cotul cel Mare și Ochiul Gropiței din Cheile Lăpușului.',
-    activities:
-      'Vizită la monumentul istoric, drumeții spre Custura Vimei, punct de pornire pentru tururi de rafting pe râul Lăpuș.'
-  },
-  'vima-mare': {
-    name: 'Vima Mare',
-    role: 'Sat cu tradiție istorică',
-    summary:
-      'Așezare liniștită în microzona Vimei, înconjurată de dealuri împădurite și văi adânci, care păstrează arhitectura rurală tradițională.',
-    highlights:
-      'Gospodării tradiționale cu șuri masive și porți din lemn specifice zonei de interferență Țara Lăpușului – Țara Chioarului.',
-    nature:
-      'Priveliști ample spre culmile domoale ale Dealului Vimii și pajiști naturale ideale pentru plimbări.',
-    activities:
-      'Turism etnografic, fotografie de peisaj, degustare de produse locale din gospodării.'
-  },
-  'salnita': {
-    name: 'Sălnița',
-    role: 'Poarta Defileului',
-    summary:
-      'Localitate pitorească așezată la baza versanților ce coboară spre râul Lăpuș, recunoscută ca principal punct de acces spre canion și Culmea Prelucilor.',
-    highlights:
-      'Podul din defileul Lăpușului și sectorul de canion Vima Mică – Sălnița, unul dintre cele mai sălbatice segmente ale râului.',
-    nature:
-      'Pereți de dolomită, meandre sălbatice și formațiuni stâncoase spectaculoase în imediata apropiere.',
-    activities:
-      'Rafting și caiac (primăvara și după ploi), drumeție pe ruta spre Dealu Corbului și Culmea Prelucilor.'
-  },
-  'peteritea': {
-    name: 'Peteritea',
-    role: 'Patrimoniu & Trasee',
-    summary:
-      'Sat primitor aflat pe ruta de acces dinspre Dealul Mesteacăn, cu o biserică de lemn de secol XVIII–XIX și trasee montane apreciate.',
-    highlights:
-      'Biserica de lemn „Sfinții Arhangheli Mihail și Gavriil” (ridicată cca. 1842, LMI: MM-II-m-B-04602), cu pridvor deschis pe șase stâlpi, pictură pe fond albastru și vechea masă de altar din piatră.',
-    nature:
-      'Coline verzi și punct de pornire pe traseul de aventură Peteritea – Vima Mică – Custura Cetățelei – Scărița Asprei.',
-    activities:
-      'Turism cultural-religios, drumeții de creastă, cicloturism pe drumurile colinare.'
-  },
-  'jugastreni': {
-    name: 'Jugăstreni',
-    role: 'Meșteri Lemnari',
-    summary:
-      'Sat cunoscut pentru biserica sa monumentală de lemn, operă a celebrei familii de meșteri lemnari Horța din Țara Lăpușului.',
-    highlights:
-      'Biserica de lemn „Sfinții Arhangheli Mihail și Gavriil” (1846–1866, LMI: MM-II-m-B-04593), cu pridvor vestic monumental, pictură interioară din 1866 („Fecioarele înțelepte și Fecioarele nebune”) și icoane din sec. XIX.',
-    nature:
-      'Dealuri liniștite cu livezi tradiționale și atmosferă autentică de sat lăpușean.',
-    activities:
-      'Descoperirea artei lemnului și a iconografiei locale, plimbări în natură.'
-  },
-  'aspra': {
-    name: 'Aspra',
-    role: 'Cătun de Culme',
-    summary:
-      'Sat retras și plin de liniște, așezat pe dealurile înalte de lângă Culmea Prelucilor, cu gospodării risipite și natură neatinsă.',
-    highlights:
-      'Puntea suspendată peste râul Lăpuș și apropierea de spectaculoasa zonă Scărița Asprei și Peștera Bursucilor.',
-    nature:
-      'Microformațiuni de gresii alveolate, păduri de foioase și liniște absolută departe de aglomerația urbană.',
-    activities:
-      'Ecoturism, drumeții spre Scărița Asprei, observarea florei și faunei locale.'
-  },
-  'dealu-corbului': {
-    name: 'Dealu Corbului',
-    role: 'Panorame pe Culmi',
-    summary:
-      'Unul dintre cele mai înalte și pitorești sate ale comunei, situat pe Culmea Prelucilor, păstrând aerul arhaic al satului de munte.',
-    highlights:
-      'Bisericuța veche de lemn a satului și drumul spectaculos care urcă dinspre Sălnița peste podul din defileu.',
-    nature:
-      'Puncte de belvedere extraordinare asupra întregii Țări a Lăpușului și spre vârfurile îndepărtate ale Munților Țibleș.',
-    activities:
-      'Fotografie de răsărit/apus, drumeții de belvedere, deconectare totală.'
-  }
-};
-
-const ITINERARIES = {
-  '1-zi': [
-    {
-      time: '09:00',
-      title: 'Sosire în Vima Mică & Biserica Monument',
-      desc: 'Vizitarea Bisericii de lemn „Sfinții Arhangheli Mihail și Gavriil” (sec. XVII) și a centrului comunei.'
-    },
-    {
-      time: '11:00',
-      title: 'Drumeție în Cheile Lăpușului (sectorul Vima Mică – Sălnița)',
-      desc: 'Plimbare pe malul defileului spre Custura Vimei și Cotul cel Mare, cu opriri pentru fotografie.'
-    },
-    {
-      time: '14:00',
-      title: 'Prânz tradițional & popas în Sălnița',
-      desc: 'Degustare de produse locale (brânzeturi, pâine de casă) și traversarea podului din defileu.'
-    },
-    {
-      time: '16:30',
-      title: 'Belvedere spre Culmea Prelucilor & Peteritea',
-      desc: 'Urcare ușoară spre punctele de panoramă și vizitarea bisericii de lemn din Peteritea la apus.'
-    }
-  ],
-  'weekend': [
-    {
-      time: 'Ziua 1 · Dimineața',
-      title: 'Circuitul Bisericilor de Lemn (Vima Mică – Peteritea – Jugăstreni)',
-      desc: 'Descoperirea celor 3 monumente istorice și a picturilor murale unice realizate de meșterii locali.'
-    },
-    {
-      time: 'Ziua 1 · După-amiaza',
-      title: 'Cheile Lăpușului & Puntea din Scărița Asprei',
-      desc: 'Traseu spre Custura Vimei, Ochiul Gropiței și traversarea punții suspendate spre Aspra.'
-    },
-    {
-      time: 'Ziua 2 · Dimineața',
-      title: 'Urcare spre Culmea Prelucilor & Dealu Corbului',
-      desc: 'Drumeție din Sălnița spre Dealu Corbului pentru panorame către Țara Lăpușului și Munții Țibleș.'
-    },
-    {
-      time: 'Ziua 2 · După-amiaza',
-      title: 'Aventură pe râul Lăpuș sau Tur Etnografic în Vima Mare',
-      desc: 'Primăvara: sesiune de caiac/rafting pe Lăpuș; în restul anului: vizită la gospodăriile tradiționale din Vima Mare.'
-    }
-  ]
-};
-
+/**
+ * Logică interactivă pentru Comuna Vima Mică.
+ * Toate datele (sate, galerie foto, itinerarii) sunt citite din data.js.
+ */
 document.addEventListener('DOMContentLoaded', () => {
+  // 0. Navbar scroll state & Hero quick explore bar
+  const navbar = document.querySelector('.navbar');
+  const heroForm = document.getElementById('hero-explore-form');
+  const quickVillage = document.getElementById('quick-village');
+  const quickSection = document.getElementById('quick-section');
+
+  function updateNavbar() {
+    if (!navbar) return;
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+  }
+  window.addEventListener('scroll', updateNavbar, { passive: true });
+  updateNavbar();
+
+  if (heroForm) {
+    heroForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const villageVal = quickVillage ? quickVillage.value : 'all';
+      const targetId = quickSection ? quickSection.value : '#sate';
+      const targetEl = document.querySelector(targetId);
+      if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth' });
+      if (villageVal !== 'all' && targetId === '#sate') {
+        setTimeout(() => openVillageModal(villageVal), 450);
+      }
+    });
+  }
+
   // 1. Mobile Navigation
   const mobileBtn = document.getElementById('mobile-toggle');
   const navLinks = document.getElementById('nav-links');
@@ -152,9 +47,36 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 2. Village Filtering
-  const filterBtns = document.querySelectorAll('.filter-btn');
-  const villageCards = document.querySelectorAll('.village-card');
+  // 2. Render & Filter Villages from VILLAGES_DATA (data.js)
+  const villagesGrid = document.getElementById('villages-grid');
+  const villagesAllBtn = document.getElementById('villages-all-btn');
+  const filterBtns = document.querySelectorAll('[data-filter]');
+
+  if (villagesAllBtn) {
+    villagesAllBtn.textContent = `Toate satele (${VILLAGES_DATA.length})`;
+  }
+
+  if (villagesGrid) {
+    villagesGrid.innerHTML = VILLAGES_DATA.map(
+      (v) => `
+      <article class="village-card" data-village="${v.id}" data-category="${v.categories.join(' ')}" tabindex="0" role="button" aria-label="Vezi detalii despre ${v.name}">
+        <div>
+          <div class="village-top">
+            <span class="village-role">${v.role}</span>
+          </div>
+          <h3>${v.name}</h3>
+          <p>${v.shortDesc}</p>
+        </div>
+        <div>
+          <div class="village-tags">
+            ${v.tags.map((t) => `<span>${t}</span>`).join('')}
+          </div>
+          <span class="village-more">Vezi detalii și activități →</span>
+        </div>
+      </article>
+    `
+    ).join('');
+  }
 
   filterBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -162,18 +84,14 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.classList.add('active');
       const filter = btn.dataset.filter;
 
-      villageCards.forEach((card) => {
+      document.querySelectorAll('.village-card').forEach((card) => {
         const categories = (card.dataset.category || '').split(' ');
-        if (filter === 'all' || categories.includes(filter)) {
-          card.classList.remove('hidden');
-        } else {
-          card.classList.add('hidden');
-        }
+        card.classList.toggle('hidden', filter !== 'all' && !categories.includes(filter));
       });
     });
   });
 
-  // 3. Village Modal
+  // 3. Village Modal (delegated)
   const modal = document.getElementById('village-modal');
   const modalClose = document.getElementById('modal-close');
   const modalRole = document.getElementById('modal-role');
@@ -184,7 +102,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const modalActivities = document.getElementById('modal-activities');
 
   function openVillageModal(id) {
-    const data = VILLAGES_DATA[id];
+    const data = VILLAGES_DATA.find((v) => v.id === id);
     if (!data || !modal) return;
     modalRole.textContent = data.role;
     modalTitle.textContent = data.name;
@@ -202,15 +120,21 @@ document.addEventListener('DOMContentLoaded', () => {
     document.body.style.overflow = '';
   }
 
-  villageCards.forEach((card) => {
-    card.addEventListener('click', () => openVillageModal(card.dataset.village));
-    card.addEventListener('keydown', (e) => {
+  if (villagesGrid) {
+    villagesGrid.addEventListener('click', (e) => {
+      const card = e.target.closest('.village-card');
+      if (card) openVillageModal(card.dataset.village);
+    });
+    villagesGrid.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        openVillageModal(card.dataset.village);
+        const card = e.target.closest('.village-card');
+        if (card) {
+          e.preventDefault();
+          openVillageModal(card.dataset.village);
+        }
       }
     });
-  });
+  }
 
   if (modalClose) modalClose.addEventListener('click', closeVillageModal);
   if (modal) {
@@ -270,4 +194,119 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   renderItinerary('1-zi');
+
+  // 6. Render & Filter Album Foto from GALLERY_ITEMS (data.js)
+  const galleryGrid = document.getElementById('gallery-grid');
+  const galleryAllBtn = document.getElementById('gallery-all-btn');
+  const galleryFilterBtns = document.querySelectorAll('.gallery-filter-btn');
+  const lightboxModal = document.getElementById('lightbox-modal');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const lightboxTitle = document.getElementById('lightbox-title');
+  const lightboxDesc = document.getElementById('lightbox-desc');
+  const lightboxCredit = document.getElementById('lightbox-credit');
+  const lightboxClose = document.getElementById('lightbox-close');
+  const lightboxPrev = document.getElementById('lightbox-prev');
+  const lightboxNext = document.getElementById('lightbox-next');
+  let currentGalleryIndex = 0;
+
+  if (galleryAllBtn) {
+    galleryAllBtn.textContent = `Toate fotografiile (${GALLERY_ITEMS.length})`;
+  }
+
+  if (galleryGrid) {
+    galleryGrid.innerHTML = GALLERY_ITEMS.map(
+      (item, idx) => `
+      <figure class="gallery-item" data-index="${idx}" data-gallery-cat="${item.category}" tabindex="0" role="button" aria-label="Deschide fotografia ${item.title}">
+        <img src="${item.src}" alt="${item.title}" loading="lazy">
+        <figcaption class="gallery-overlay">
+          <span class="gallery-badge">${item.badge}</span>
+          <h3>${item.title}</h3>
+          <span>${item.subtitle}</span>
+        </figcaption>
+      </figure>
+    `
+    ).join('');
+  }
+
+  galleryFilterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      galleryFilterBtns.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.galleryFilter;
+
+      document.querySelectorAll('.gallery-item').forEach((card) => {
+        card.classList.toggle('hidden', filter !== 'all' && card.dataset.galleryCat !== filter);
+      });
+    });
+  });
+
+  function renderLightbox(index) {
+    const item = GALLERY_ITEMS[index];
+    if (!item) return;
+    currentGalleryIndex = index;
+    lightboxImg.src = item.src;
+    lightboxImg.alt = item.title;
+    lightboxTitle.textContent = item.title;
+    lightboxDesc.textContent = item.desc;
+    lightboxCredit.textContent = item.credit;
+  }
+
+  function openLightbox(index) {
+    if (!lightboxModal) return;
+    renderLightbox(index);
+    lightboxModal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    if (!lightboxModal) return;
+    lightboxModal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  if (galleryGrid) {
+    galleryGrid.addEventListener('click', (e) => {
+      const card = e.target.closest('.gallery-item');
+      if (card) openLightbox(Number(card.dataset.index));
+    });
+    galleryGrid.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        const card = e.target.closest('.gallery-item');
+        if (card) {
+          e.preventDefault();
+          openLightbox(Number(card.dataset.index));
+        }
+      }
+    });
+  }
+
+  if (lightboxPrev) {
+    lightboxPrev.addEventListener('click', () => {
+      renderLightbox((currentGalleryIndex - 1 + GALLERY_ITEMS.length) % GALLERY_ITEMS.length);
+    });
+  }
+
+  if (lightboxNext) {
+    lightboxNext.addEventListener('click', () => {
+      renderLightbox((currentGalleryIndex + 1) % GALLERY_ITEMS.length);
+    });
+  }
+
+  if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+  if (lightboxModal) {
+    lightboxModal.addEventListener('click', (e) => {
+      if (e.target === lightboxModal) closeLightbox();
+    });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (!lightboxModal || !lightboxModal.classList.contains('open')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') {
+      renderLightbox((currentGalleryIndex - 1 + GALLERY_ITEMS.length) % GALLERY_ITEMS.length);
+    }
+    if (e.key === 'ArrowRight') {
+      renderLightbox((currentGalleryIndex + 1) % GALLERY_ITEMS.length);
+    }
+  });
 });
