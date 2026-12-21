@@ -1,9 +1,608 @@
 <!DOCTYPE html>
-<html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comuna Vima Mică — Turism, Sate și Cheile Lăpușului | Maramureș</title>
+  <meta name="description" content="Descoperă Comuna Vima Mică, județul Maramureș: cele 7 sate autentice, bisericile de lemn monument istoric, Cheile Lăpușului și activitățile turistice din zonă.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
 <body>
 
-<h1>My First Heading</h1>
-<p>My first paragraph.</p>
+  <!-- Navigație -->
+  <nav class="navbar" aria-label="Navigație principală">
+    <div class="container nav-inner">
+      <a href="#acasa" class="brand">
+        <span class="brand-mark">VM</span>
+        <span class="brand-text">
+          <span class="brand-title">Vima Mică</span>
+          <span class="brand-sub">Țara Lăpușului &amp; Chioarului</span>
+        </span>
+      </a>
 
+      <button class="mobile-toggle" id="mobile-toggle" aria-label="Deschide meniul" aria-expanded="false">☰</button>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#despre">Despre Comună</a></li>
+        <li><a href="#sate">Cele 7 Sate</a></li>
+        <li><a href="#obiective">Puncte Turistice</a></li>
+        <li><a href="#activitati">Activități</a></li>
+        <li><a href="#planifica" class="nav-cta">Planifică Vizita</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header id="acasa" class="hero">
+    <div class="hero-backdrop" aria-hidden="true">
+      <svg viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,520 Q280,410 560,490 T1120,440 T1440,510 L1440,800 L0,800 Z" fill="#173829" opacity="0.7"/>
+        <path d="M0,620 Q360,510 720,600 T1440,560 L1440,800 L0,800 Z" fill="#122c20" opacity="0.85"/>
+        <path d="M0,710 Q440,640 880,715 T1440,680 L1440,800 L0,800 Z" fill="#0d2118"/>
+      </svg>
+    </div>
+
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-badge">🏛️ Proiect „Consilieri pentru o zi” · Prezentare pentru Primăria Vima Mică</div>
+        <h1>Comuna Vima Mică — <span>Poarta spre Cheile Lăpușului</span></h1>
+        <p class="hero-lead">
+          Șapte sate răsfirate pe culmi și văi între Țara Chioarului și Țara Lăpușului, trei biserici de lemn monument istoric și acces direct la unul dintre cele mai sălbatice defilee din România.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#sate" class="btn btn-primary">Descoperă cele 7 sate</a>
+          <a href="#obiective" class="btn btn-outline">Vezi punctele turistice</a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-item">
+            <strong>7</strong>
+            <span>Sate componente</span>
+          </div>
+          <div class="stat-item">
+            <strong>76,34 km²</strong>
+            <span>Suprafață totală</span>
+          </div>
+          <div class="stat-item">
+            <strong>3</strong>
+            <span>Biserici monument</span>
+          </div>
+          <div class="stat-item">
+            <strong>25 km</strong>
+            <span>Arie protejată Chei</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual-card">
+        <div class="hero-svg-frame">
+          <!-- Ilustrație vectorială originală: Biserică de lemn & Cheile Lăpușului -->
+          <svg viewBox="0 0 520 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrație artistică a Comunei Vima Mică: biserică de lemn, dealuri și Cheile Lăpușului">
+            <defs>
+              <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1b3f30"/>
+                <stop offset="55%" stop-color="#356854"/>
+                <stop offset="100%" stop-color="#d4a359" stop-opacity="0.45"/>
+              </linearGradient>
+              <linearGradient id="riverGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#4ba3b3"/>
+                <stop offset="100%" stop-color="#225560"/>
+              </linearGradient>
+            </defs>
+            <rect width="520" height="380" fill="url(#skyGrad)"/>
+            <!-- Soare cald peste culmi -->
+            <circle cx="395" cy="95" r="42" fill="#f3d7a4" opacity="0.85"/>
+            <circle cx="395" cy="95" r="64" fill="#f3d7a4" opacity="0.18"/>
+            <!-- Culmea Prelucilor / Munții din fundal -->
+            <path d="M0,220 L95,145 L185,190 L295,120 L405,175 L520,135 L520,380 L0,380 Z" fill="#1e4535"/>
+            <path d="M0,255 Q130,200 255,245 T520,215 L520,380 L0,380 Z" fill="#173629"/>
+            <!-- Râul Lăpuș șerpuind prin defileu -->
+            <path d="M295,245 C255,270 350,295 275,325 C215,348 250,368 235,380 L325,380 C340,360 295,340 345,315 C415,282 325,260 335,242 Z" fill="url(#riverGrad)"/>
+            <!-- Versanți stâncoși Cheile Lăpușului -->
+            <path d="M0,280 L195,265 L245,320 L185,380 L0,380 Z" fill="#11271e"/>
+            <path d="M520,260 L375,272 L340,335 L395,380 L520,380 Z" fill="#10251c"/>
+            <!-- Biserică de lemn tradițională pe deal -->
+            <g transform="translate(88, 178)">
+              <!-- Corp biserică -->
+              <rect x="20" y="65" width="76" height="38" fill="#5c3a21"/>
+              <polygon points="10,65 58,42 106,65" fill="#3b2313"/>
+              <!-- Turn clopotniță zvelt -->
+              <rect x="34" y="25" width="22" height="42" fill="#4e301b"/>
+              <polygon points="31,25 45,-26 59,25" fill="#2c1a0e"/>
+              <!-- Cruce -->
+              <line x1="45" y1="-26" x2="45" y2="-40" stroke="#f3d7a4" stroke-width="2.5"/>
+              <line x1="39" y1="-34" x2="51" y2="-34" stroke="#f3d7a4" stroke-width="2.2"/>
+              <!-- Pridvor -->
+              <rect x="64" y="72" width="26" height="31" fill="#3b2313"/>
+              <rect x="68" y="76" width="6" height="22" fill="#d4a359" opacity="0.65"/>
+              <rect x="78" y="76" width="6" height="22" fill="#d4a359" opacity="0.65"/>
+            </g>
+            <!-- Brazi stilizați -->
+            <g fill="#0c1c15">
+              <polygon points="48,295 60,255 72,295"/>
+              <polygon points="68,305 82,258 96,305"/>
+              <polygon points="435,285 450,235 465,285"/>
+              <polygon points="462,295 478,242 494,295"/>
+            </g>
+          </svg>
+        </div>
+        <div class="hero-card-caption">
+          <div>
+            <strong>Patrimoniu &amp; Natură</strong><br>
+            <span>Biserici de lemn din sec. XVII–XIX &amp; Defileul Lăpușului</span>
+          </div>
+          <span>437380 · MM</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Secțiunea 1: Despre Comună & Proiectul Civic -->
+  <section id="despre" class="section">
+    <div class="container about-grid">
+      <div>
+        <span class="section-tag">Identitate &amp; Geografie</span>
+        <div class="section-header" style="margin-bottom: 1.5rem;">
+          <h2>Între Țara Chioarului și Țara Lăpușului</h2>
+          <p>
+            Situată în sud-vestul județului Maramureș, la limita cu județul Sălaj, Comuna Vima Mică îmbină liniștea satelor de deal cu spectaculozitatea reliefului carstic săpat de râul Lăpuș.
+          </p>
+        </div>
+        <p style="color: var(--text-muted); margin-bottom: 1rem;">
+          Relieful este dominat de masivul Preluca (Culmea Prelucilor) și Culmea Breaza (Dealul Vimii), oferind un cadru natural autentic, nealterat de turismul de masă. Aici, meșteșugul lemnului, portul popular și ospitalitatea locală se păstrează vii în fiecare dintre cele șapte sate.
+        </p>
+
+        <div class="about-facts">
+          <div class="fact-box">
+            <div class="fact-label">Distanță Baia Mare</div>
+            <div class="fact-val">~68 km (via Dealul Mesteacăn / Răzoare)</div>
+          </div>
+          <div class="fact-box">
+            <div class="fact-label">Distanță Târgu Lăpuș</div>
+            <div class="fact-val">~20 km spre sud-vest</div>
+          </div>
+          <div class="fact-box">
+            <div class="fact-label">Populație (2021)</div>
+            <div class="fact-val">1.239 locuitori</div>
+          </div>
+          <div class="fact-box">
+            <div class="fact-label">Comune vecine</div>
+            <div class="fact-val">Târgu Lăpuș, Copalnic-Mănăștur, Coroieni, Boiu Mare</div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="civic-card">
+        <div>
+          <span class="section-tag" style="background: rgba(212, 163, 89, 0.2); color: #f3d7a4;">Inițiativă Civică</span>
+          <h3>Proiectul „Consilieri pentru o zi”</h3>
+          <p>
+            Acest portal reprezintă pasul următor al propunerii prezentate în ședința extraordinară a „Consilierilor pentru o zi”, conceput ca instrument concret de promovare digitală pentru Primăria Comunei Vima Mică.
+          </p>
+          <ul class="civic-list">
+            <li>Prezentare unitară a tuturor celor 7 sate componente ale comunei.</li>
+            <li>Punerea în valoare a celor 3 biserici de lemn clasate ca monument istoric.</li>
+            <li>Promovarea ecoturismului și a traseelor din Cheile Lăpușului.</li>
+            <li>Ghid practic pentru vizitatori (itinerarii de 1 zi și weekend, acces rutier).</li>
+          </ul>
+        </div>
+        <div style="margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid rgba(255,255,255,0.15); font-size: 0.88rem; color: rgba(248,246,241,0.75);">
+          Pregătit pentru prezentare oficială către Primăria și Consiliul Local Vima Mică.
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Secțiunea 2: Cele 7 Sate -->
+  <section id="sate" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Comunitățile Locale</span>
+        <h2>Cele 7 sate ale Comunei Vima Mică</h2>
+        <p>
+          Fiecare sat are propria poveste, arhitectură și poartă de acces spre natură. Selectează o categorie sau dă click pe oricare sat pentru detalii complete.
+        </p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="Filtrează satele">
+        <button class="filter-btn active" data-filter="all">Toate satele (7)</button>
+        <button class="filter-btn" data-filter="monument">Biserici monument</button>
+        <button class="filter-btn" data-filter="chei">Acces Cheile Lăpușului</button>
+        <button class="filter-btn" data-filter="culmi">Culmi &amp; Panorame</button>
+      </div>
+
+      <div class="villages-grid">
+        <!-- 1. Vima Mică -->
+        <article class="village-card" data-village="vima-mica" data-category="monument chei" tabindex="0" role="button" aria-label="Vezi detalii despre Vima Mică">
+          <div>
+            <div class="village-top">
+              <span class="village-role">Sat de reședință</span>
+            </div>
+            <h3>Vima Mică</h3>
+            <p>Centrul comunei, gazda bisericii de lemn din secolul XVII (MM-II-m-A-04795) și punct de pornire direct spre Custura Vimei și Cheile Lăpușului.</p>
+          </div>
+          <div>
+            <div class="village-tags">
+              <span>Monument Istoric</span>
+              <span>Primărie</span>
+              <span>Cheile Lăpușului</span>
+            </div>
+            <span class="village-more">Vezi detalii și activități →</span>
+          </div>
+        </article>
+
+        <!-- 2. Vima Mare -->
+        <article class="village-card" data-village="vima-mare" data-category="culmi" tabindex="0" role="button" aria-label="Vezi detalii despre Vima Mare">
+          <div>
+            <div class="village-top">
+              <span class="village-role">Microzona Vimei</span>
+            </div>
+            <h3>Vima Mare</h3>
+            <p>Sat cu tradiție istorică, înconjurat de dealuri împădurite și văi adânci, unde gospodăriile tradiționale păstrează farmecul autentic maramureșean.</p>
+          </div>
+          <div>
+            <div class="village-tags">
+              <span>Arhitectură rurală</span>
+              <span>Dealuri &amp; Livezi</span>
+            </div>
+            <span class="village-more">Vezi detalii și activități →</span>
+          </div>
+        </article>
+
+        <!-- 3. Sălnița -->
+        <article class="village-card" data-village="salnita" data-category="chei culmi" tabindex="0" role="button" aria-label="Vezi detalii despre Sălnița">
+          <div>
+            <div class="village-top">
+              <span class="village-role">Poarta Defileului</span>
+            </div>
+            <h3>Sălnița</h3>
+            <p>Așezată la baza versanților ce coboară spre râul Lăpuș, este punctul de plecare spre podul din defileu, canionul Vima Mică – Sălnița și Culmea Prelucilor.</p>
+          </div>
+          <div>
+            <div class="village-tags">
+              <span>Canionul Lăpușului</span>
+              <span>Rafting</span>
+              <span>Podul din defileu</span>
+            </div>
+            <span class="village-more">Vezi detalii și activități →</span>
+          </div>
+        </article>
+
+        <!-- 4. Peteritea -->
+        <article class="village-card" data-village="peteritea" data-category="monument chei" tabindex="0" role="button" aria-label="Vezi detalii despre Peteritea">
+          <div>
+            <div class="village-top">
+              <span class="village-role">Patrimoniu &amp; Trasee</span>
+            </div>
+            <h3>Peteritea</h3>
+            <p>Găzduiește biserica de lemn din cca. 1842 (MM-II-m-B-04602) cu pridvor pe șase stâlpi și este punct de start pe traseul spre Custura Cetățelei.</p>
+          </div>
+          <div>
+            <div class="village-tags">
+              <span>Monument Istoric</span>
+              <span>Pridvor pe 6 stâlpi</span>
+              <span>Drumeții</span>
+            </div>
+            <span class="village-more">Vezi detalii și activități →</span>
+          </div>
+        </article>
+
+        <!-- 5. Jugăstreni -->
+        <article class="village-card" data-village="jugastreni" data-category="monument" tabindex="0" role="button" aria-label="Vezi detalii despre Jugăstreni">
+          <div>
+            <div class="village-top">
+              <span class="village-role">Meșteri Lemnari</span>
+            </div>
+            <h3>Jugăstreni</h3>
+            <p>Cunoscut pentru biserica de lemn ridicată între 1846–1866 de familia de meșteri Horța (MM-II-m-B-04593), cu pictură interioară valoroasă și icoane vechi.</p>
+          </div>
+          <div>
+            <div class="village-tags">
+              <span>Monument Istoric</span>
+              <span>Meșterii Horța</span>
+              <span>Icoane sec. XIX</span>
+            </div>
+            <span class="village-more">Vezi detalii și activități →</span>
+          </div>
+        </article>
+
+        <!-- 6. Aspra -->
+        <article class="village-card" data-village="aspra" data-category="chei culmi" tabindex="0" role="button" aria-label="Vezi detalii despre Aspra">
+          <div>
+            <div class="village-top">
+              <span class="village-role">Cătun de Culme</span>
+            </div>
+            <h3>Aspra</h3>
+            <p>Cătun izolat de o liniște profundă, așezat pe preluci înalte, legat de spectaculoasa zonă Scărița Asprei, puntea suspendată și Peștera Bursucilor.</p>
+          </div>
+          <div>
+            <div class="village-tags">
+              <span>Scărița Asprei</span>
+              <span>Punte suspendată</span>
+              <span>Ecoturism</span>
+            </div>
+            <span class="village-more">Vezi detalii și activități →</span>
+          </div>
+        </article>
+
+        <!-- 7. Dealu Corbului -->
+        <article class="village-card" data-village="dealu-corbului" data-category="culmi" tabindex="0" role="button" aria-label="Vezi detalii despre Dealu Corbului">
+          <div>
+            <div class="village-top">
+              <span class="village-role">Panorame pe Culmi</span>
+            </div>
+            <h3>Dealu Corbului</h3>
+            <p>Sat de culme pe Culmea Prelucilor, păstrând aerul arhaic al satului de munte și oferind panorame impresionante spre Țara Lăpușului și Munții Țibleș.</p>
+          </div>
+          <div>
+            <div class="village-tags">
+              <span>Culmea Prelucilor</span>
+              <span>Belvedere Țibleș</span>
+              <span>Sat arhaic</span>
+            </div>
+            <span class="village-more">Vezi detalii și activități →</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Secțiunea 3: Puncte Turistice -->
+  <section id="obiective" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Obiective de Vizitat</span>
+        <h2>Puncte turistice din Comuna Vima Mică</h2>
+        <p>
+          Patrimoniul cultural al bisericilor de lemn și sălbăticia rezervației naturale Cheile Lăpușului formează împreună o destinație unică în Maramureș.
+        </p>
+      </div>
+
+      <div class="tabs-header" role="tablist">
+        <button class="tab-btn active" data-tab="biserici" role="tab" aria-selected="true">⛪ Biserici de Lemn (Monumente)</button>
+        <button class="tab-btn" data-tab="natura" role="tab" aria-selected="false">🏞️ Cheile Lăpușului &amp; Formațiuni</button>
+        <button class="tab-btn" data-tab="belvedere" role="tab" aria-selected="false">⛰️ Culmi, Punți &amp; Peșteri</button>
+      </div>
+
+      <!-- Tab 1: Biserici -->
+      <div id="tab-biserici" class="tab-panel active">
+        <article class="attraction-card">
+          <div class="attraction-banner wood">
+            <span class="attraction-lmi">LMI: MM-II-m-A-04795</span>
+            <h3>Vima Mică</h3>
+          </div>
+          <div class="attraction-body">
+            <span class="attraction-meta">Secolul al XVII-lea · Monument de importanță națională</span>
+            <p>
+              <strong>Biserica „Sfinții Arhangheli Mihail și Gavriil”</strong> impresionează prin portalul decorat cu torsade și crucea Ierusalimului, reprezentarea Pomului Vieții și pictura refăcută în 1902 de zugravul Ioan Coste, inclusiv rara scenă „Visul și Scara lui Iacov”.
+            </p>
+          </div>
+        </article>
+
+        <article class="attraction-card">
+          <div class="attraction-banner wood">
+            <span class="attraction-lmi">LMI: MM-II-m-B-04602</span>
+            <h3>Peteritea</h3>
+          </div>
+          <div class="attraction-body">
+            <span class="attraction-meta">Cca. 1842 (tradiție sec. XVIII) · Pridvor deschis</span>
+            <p>
+              <strong>Biserica „Sfinții Arhangheli Mihail și Gavriil”</strong> se distinge prin pridvorul sprijinit pe șase stâlpi de lemn, coiful octogonal al turnului și pictura murală pe fond albastru. În curte se păstrează vechea masă de altar din piatră.
+            </p>
+          </div>
+        </article>
+
+        <article class="attraction-card">
+          <div class="attraction-banner wood">
+            <span class="attraction-lmi">LMI: MM-II-m-B-04593</span>
+            <h3>Jugăstreni</h3>
+          </div>
+          <div class="attraction-body">
+            <span class="attraction-meta">1846–1866 · Opera meșterilor Horța</span>
+            <p>
+              <strong>Biserica „Sfinții Arhangheli Mihail și Gavriil”</strong> are un pridvor monumental pe latura vestică și o pictură interioară din 1866 cu scene rare precum „Fecioarele înțelepte și Fecioarele nebune”, alături de icoane pe lemn din secolul XIX.
+            </p>
+          </div>
+        </article>
+      </div>
+
+      <!-- Tab 2: Cheile Lăpușului -->
+      <div id="tab-natura" class="tab-panel">
+        <article class="attraction-card">
+          <div class="attraction-banner nature">
+            <span class="attraction-lmi">36 km defileu · 25 km arie protejată</span>
+            <h3>Sectorul Vima Mică – Sălnița</h3>
+          </div>
+          <div class="attraction-body">
+            <span class="attraction-meta">Rezervație Naturală · Defileu epigenetic</span>
+            <p>
+              Cel mai spectaculos segment de canion al râului Lăpuș, unde apa taie versanți abrupți de dolomită și șisturi cristaline, creând meandre sălbatice și pereți stâncoși impunători.
+            </p>
+          </div>
+        </article>
+
+        <article class="attraction-card">
+          <div class="attraction-banner nature">
+            <span class="attraction-lmi">Formațiuni carstice</span>
+            <h3>Custura Vimei &amp; Cotul cel Mare</h3>
+          </div>
+          <div class="attraction-body">
+            <span class="attraction-meta">Vima Mică · Peisaj de canion</span>
+            <p>
+              Creste stâncoase și coturi dramatice ale râului Lăpuș, completate de <strong>Ochiul Gropiței</strong> și <strong>Piatra Ciutei</strong> — puncte emblematice pentru drumeți și fotografi de natură.
+            </p>
+          </div>
+        </article>
+      </div>
+
+      <!-- Tab 3: Belvedere -->
+      <div id="tab-belvedere" class="tab-panel">
+        <article class="attraction-card">
+          <div class="attraction-banner">
+            <span class="attraction-lmi">Dealu Corbului &amp; Sălnița</span>
+            <h3>Culmea Prelucilor</h3>
+          </div>
+          <div class="attraction-body">
+            <span class="attraction-meta">Panorame 360° · Munții Țibleș</span>
+            <p>
+              Urcarea dinspre Sălnița peste podul din defileu către Dealu Corbului dezvăluie bănci de gresii alveolate și puncte de belvedere asupra întregii Țări a Lăpușului.
+            </p>
+          </div>
+        </article>
+
+        <article class="attraction-card">
+          <div class="attraction-banner">
+            <span class="attraction-lmi">Zona Aspra</span>
+            <h3>Scărița Asprei &amp; Peștera Bursucilor</h3>
+          </div>
+          <div class="attraction-body">
+            <span class="attraction-meta">Punte suspendată · Micro-rezervație</span>
+            <p>
+              O aventură autentică prin puntea suspendată peste râul Lăpuș spre versanții din Aspra, unde se găsesc formațiuni stâncoase și mici cavități naturale precum Peștera Bursucilor.
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Secțiunea 4: Activități Turistice -->
+  <section id="activitati" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Experiențe în Zonă</span>
+        <h2>Ce activități poți desfășura în Vima Mică</h2>
+        <p>
+          De la drumeții pe custuri stâncoase și sporturi de apă pe râul Lăpuș, până la descoperirea tradițiilor și gastronomiei lăpușene.
+        </p>
+      </div>
+
+      <div class="activities-grid">
+        <article class="activity-card">
+          <div class="activity-icon">🥾</div>
+          <h3>Drumeții &amp; Trekking</h3>
+          <p>
+            Explorează trasee spectaculoase care leagă satele comunei, precum ruta <em>Peteritea – Vima Mică – Custura Cetățelei – Scărița Asprei</em> sau drumul de culme <em>Sălnița – Dealu Corbului</em>.
+          </p>
+          <div class="activity-tip">Recomandare: încălțăminte cu aderență bună pe zonele stâncoase.</div>
+        </article>
+
+        <article class="activity-card">
+          <div class="activity-icon">🛶</div>
+          <h3>Rafting &amp; Caiac pe Lăpuș</h3>
+          <p>
+            Primăvara sau după ploile abundente, sectorul sălbatic al Cheilor Lăpușului devine o destinație căutată de amatorii de whitewater rafting și caiac (nivel mediu–avansat).
+          </p>
+          <div class="activity-tip">Sezon optim: martie – mai, cu ghid sau echipament omologat.</div>
+        </article>
+
+        <article class="activity-card">
+          <div class="activity-icon">🪵</div>
+          <h3>Turism Cultural &amp; Etnografic</h3>
+          <p>
+            Descoperă arhitectura bisericilor de lemn, șurile tradiționale, porțile dăltuite manual, portul popular lăpușean cu motive geometrice și obiceiurile de iarnă (colindul, troița).
+          </p>
+          <div class="activity-tip">Ideal în toate anotimpurile, în special în jurul sărbătorilor.</div>
+        </article>
+
+        <article class="activity-card">
+          <div class="activity-icon">🧀</div>
+          <h3>Gastronomie Locală &amp; Ecoturism</h3>
+          <p>
+            Bucură-te de liniștea satelor de munte și de gustul autentic al produselor din gospodării: lapte proaspăt, brânzeturi locale, pâine coaptă în cuptor și pălincă tradițională de Maramureș.
+          </p>
+          <div class="activity-tip">Sprijină producătorii locali din cele 7 sate ale comunei.</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Secțiunea 5: Planifică Vizita & Primăria -->
+  <section id="planifica" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Ghid Practic</span>
+        <h2>Planifică vizita în Comuna Vima Mică</h2>
+        <p>
+          Sugestii de trasee pentru turiști și informații utile despre acces și administrația locală.
+        </p>
+      </div>
+
+      <div class="plan-grid">
+        <div class="itinerary-box">
+          <h3 style="margin-bottom: 1rem;">Itinerarii recomandate</h3>
+          <div class="itinerary-switch">
+            <button class="filter-btn itin-btn active" data-itin="1-zi">Tur de 1 Zi</button>
+            <button class="filter-btn itin-btn" data-itin="weekend">Weekend (2 Zile)</button>
+          </div>
+          <div id="itinerary-timeline" class="itinerary-timeline"></div>
+        </div>
+
+        <div class="info-panel">
+          <div class="info-card">
+            <h3>🚗 Cum ajungi</h3>
+            <ul class="info-list">
+              <li><strong>Dinspre Baia Mare (~68 km):</strong> Pe ruta Dealul Mesteacăn – Peteritea – Vima Mică sau via Răzoare – Târgu Lăpuș.</li>
+              <li><strong>Dinspre Târgu Lăpuș (~20 km):</strong> Acces facil pe drumul județean spre sud-vest, cu priveliști colinare deosebite.</li>
+              <li><strong>Echipament:</strong> Pentru drumețiile din chei sau spre custuri, folosiți încălțăminte de munte și apă suficientă.</li>
+            </ul>
+          </div>
+
+          <div class="info-card" style="background: var(--bg-sand);">
+            <h3>🏛️ Primăria Comunei Vima Mică</h3>
+            <ul class="info-list">
+              <li><strong>Adresă:</strong> Sat Vima Mică, nr. 13, Județul Maramureș</li>
+              <li><strong>Cod poștal:</strong> 437380</li>
+              <li><strong>Proiect:</strong> Inițiativă de promovare turistică propusă în cadrul programului <em>„Consilieri pentru o zi”</em>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong style="font-family: var(--font-display); font-size: 1.15rem; color: #ffffff;">Comuna Vima Mică · Maramureș</strong>
+        <p class="footer-note">Vima Mică · Vima Mare · Sălnița · Peteritea · Jugăstreni · Aspra · Dealu Corbului</p>
+      </div>
+      <div class="footer-note">
+        Proiect „Consilieri pentru o zi” · Prezentare pentru Primăria Vima Mică
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Detalii Sat -->
+  <div id="village-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <button id="modal-close" class="modal-close" aria-label="Închide fereastra">×</button>
+      <span id="modal-role" class="village-role"></span>
+      <h3 id="modal-title"></h3>
+      <p id="modal-summary" style="color: var(--text-muted);"></p>
+
+      <div class="modal-section">
+        <h4>Patrimoniu &amp; Repere</h4>
+        <p id="modal-highlights"></p>
+      </div>
+
+      <div class="modal-section">
+        <h4>Cadru Natural</h4>
+        <p id="modal-nature"></p>
+      </div>
+
+      <div class="modal-section">
+        <h4>Activități Recomandate</h4>
+        <p id="modal-activities"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>
